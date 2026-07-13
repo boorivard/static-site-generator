@@ -26,7 +26,7 @@ class TestTextNode(unittest.TestCase):
 
     def test_repr(self):
         node = LeafNode("p", "Hello, world!")
-        self.assertEqual(repr(node), "LeafNode(p, Hello, world!, )")
+        self.assertEqual(repr(node), "LeafNode(tag: p, value: Hello, world!, props: )")
 
 
 if __name__ == "__main__":
