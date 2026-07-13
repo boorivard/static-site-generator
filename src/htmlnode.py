@@ -18,4 +18,4 @@ class HTMLNode():
         return string
     
     def __repr__(self):
-        return f"tag: {self.tag}, value: {self.value}, children: {self.children}, props: {self.props_to_html()}"
+        return f"HTMLNode(tag: {self.tag}, value: {self.value}, children: {self.children}, props:{self.props_to_html()})"

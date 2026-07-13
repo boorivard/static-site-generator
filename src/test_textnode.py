@@ -18,7 +18,13 @@ class TestTextNode(unittest.TestCase):
         node = TextNode("Url is blank", TextType.TEXT)
         self.assertEqual(node.url, None)
 
-    
+    def test_url(self):
+        node = TextNode("Url is not blank", TextType.TEXT, url="https://www.google.com")
+        self.assertEqual(node.url, "https://www.google.com")
+
+    def test_repr(self):
+        node = TextNode("Hello, world!", TextType.TEXT)
+        self.assertEqual(repr(node), "TextNode(Hello, world!, text, None)")
 
 
 if __name__ == "__main__":

@@ -22,7 +22,19 @@ class TestHtmlNode(unittest.TestCase):
     def test_propstohtmlempty(self):
         node = HTMLNode()
         self.assertEqual(node.props_to_html(), "")
+    
+    def test_repr(self):
+        node = HTMLNode(tag="p", value="Hello, world!", props={"class": "text"})
+        self.assertEqual(repr(node), 'HTMLNode(tag: p, value: Hello, world!, children: None, props: class="text")')
 
+    def test_multiple_props(self):
+        node = HTMLNode(tag="a", value="Click me!", props={"href": "https://www.google.com", "target": "_blank"})
+        self.assertEqual(node.props_to_html(), ' href="https://www.google.com" target="_blank"')
+
+    def test_children(self):
+        child = HTMLNode(tag="span", value="Hello")
+        node = HTMLNode(tag="p", children=[child])
+        self.assertEqual(node.children, [child])
 
 if __name__ == "__main__":
     unittest.main()
